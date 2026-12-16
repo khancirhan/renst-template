@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!apps/*/.env.development
+.DS_Store
+.idea/
+.vite
+.vitest
+packages/ui/.shadcn/

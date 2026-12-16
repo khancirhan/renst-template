@@ -1,0 +1,6 @@
+# Kept out of every image build: host-built packages, old builds, secrets and history.
+**/node_modules
+**/dist
+.env
+.git
+.claude

@@ -1,0 +1,150 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": ["**", "!**/node_modules", "!design/tokens/tokens.*", "!apps/*/public/mockServiceWorker.js"]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "jsxQuoteStyle": "double",
+            "semicolons": "always",
+            "trailingCommas": "all",
+            "bracketSpacing": true,
+            "arrowParentheses": "always"
+        }
+    },
+    "json": {
+        "formatter": {
+            "indentWidth": 4
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "a11y": {
+                "noSvgWithoutTitle": "off"
+            },
+            "suspicious": {
+                "noArrayIndexKey": "off"
+            }
+        }
+    },
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["apps/web/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@repo/nest-common"],
+                                        "message": "Server-only. A browser app talks to its API over HTTP through @repo/api-client and shares shapes through its @repo/*-schemas package."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["apps/web-api/**", "packages/nest-common/**"],
+            "javascript": {
+                "parser": {
+                    "unsafeParameterDecoratorsEnabled": true
+                }
+            },
+            "linter": {
+                "rules": {
+                    "style": {
+                        "useImportType": "off",
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@repo/ui", "@repo/api-client"],
+                                        "message": "Browser-only packages. The API has no DOM and no React tree; share types through its @repo/*-schemas package instead."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["apps/web/src/features/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@/features/*", "@/features/**"],
+                                        "message": "A feature never imports another feature (docs/frontend.md rule 1). Promote the shared thing to @repo/web-schemas, @repo/ui or @repo/utils instead. Composition across features happens in router.tsx, which sits outside this rule."
+                                    },
+                                    {
+                                        "group": ["**/apps/*/src/**"],
+                                        "message": "Never reach into another app's source. Get it from a @repo/* package instead."
+                                    },
+                                    {
+                                        "group": ["@repo/nest-common"],
+                                        "message": "A feature never touches server-only code: every read and write goes over HTTP through @repo/api-client."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["packages/ui/src/components/**"],
+            "linter": {
+                "rules": {
+                    "a11y": {
+                        "useSemanticElements": "off",
+                        "useFocusableInteractive": "off",
+                        "useKeyWithClickEvents": "off"
+                    },
+                    "security": {
+                        "noDangerouslySetInnerHtml": "off"
+                    },
+                    "suspicious": {
+                        "noDocumentCookie": "off"
+                    }
+                }
+            }
+        }
+    ]
+}

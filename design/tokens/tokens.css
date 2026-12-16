@@ -1,0 +1,229 @@
+/* Generated from tokens.json by build.mjs. Do not edit by hand. */
+:root {
+  --ds-color-bg-page: #F5F6F8; /* Grey page behind cards */
+  --ds-color-bg-surface: #FFFFFF; /* Cards, modals, sidebar, top bar */
+  --ds-color-bg-subtle: #F5F6F8; /* Table header row, info strips inside cards */
+  --ds-color-bg-footer: #FAFBFC; /* Dialog footer strip */
+  --ds-color-bg-field: #EEF0F3; /* Inputs and selects at rest (filled style) */
+  --ds-color-bg-field-hover: #E4E7EC;
+  --ds-color-bg-row-hover: #FAFBFC;
+  --ds-color-bg-selected: #EEF3FD; /* Selected row, nav item, tab count, page number */
+  --ds-color-bg-selected-strong: #2E62D9; /* Selected date, slot, step or primary choice */
+  --ds-color-bg-selected-tab: #DCE6FB; /* Active pill tab (detail-page sections) */
+  --ds-color-bg-highlight: #F7F9FE; /* Today's row, save bar, live item */
+  --ds-color-bg-overlay: rgba(16, 24, 40, 0.45); /* Modal backdrop */
+  --ds-color-bg-inverse: #101828; /* Tooltips, TV footer */
+  --ds-color-bg-live: #2E62D9; /* Mobile live-status card, the only filled-primary surface */
+  --ds-color-bg-live-tile: #2552BC; /* Tiles and chips on the live card */
+  --ds-color-border-default: #E4E7EC; /* Cards, dividers, table rows */
+  --ds-color-border-subtle: #EEF0F3; /* Rows inside a card */
+  --ds-color-border-strong: #D0D5DD; /* Outline buttons, chips, checkboxes */
+  --ds-color-border-focus: #2E62D9;
+  --ds-color-border-selected: #2E62D9;
+  --ds-color-border-invalid: #D92D20;
+  --ds-color-text-primary: #101828; /* Headings, values, input text */
+  --ds-color-text-body: #344054; /* Labels, secondary buttons, body copy */
+  --ds-color-text-secondary: #475467; /* Longer helper copy in panels */
+  --ds-color-text-muted: #667085; /* Captions, column headers, hints */
+  --ds-color-text-hint: #98A2B3; /* Placeholders, empty values, disabled */
+  --ds-color-text-link: #2552BC;
+  --ds-color-text-selected: #2552BC; /* Text on bg.selected */
+  --ds-color-text-selected-tab: #1E4396; /* Text on bg.selected-tab */
+  --ds-color-text-on-primary: #FFFFFF;
+  --ds-color-text-danger: #B42318; /* Error messages, destructive text buttons */
+  --ds-color-text-on-live: #EEF3FD; /* Secondary text on the live card */
+  --ds-color-action-primary: #2E62D9; /* The one main action, focus, links */
+  --ds-color-action-primary-hover: #2552BC;
+  --ds-color-action-primary-active: #1E4396;
+  --ds-color-action-danger: #D92D20;
+  --ds-color-action-danger-hover: #B42318;
+  --ds-color-action-danger-subtle: #FEF3F2; /* Hover behind a destructive text button */
+  --ds-color-status-success-bg: #E7F6EF;
+  --ds-color-status-success-fg: #0B5E43;
+  --ds-color-status-success-dot: #12805C;
+  --ds-color-status-success-border: #B7E3CF; /* Success alert border */
+  --ds-color-status-warning-bg: #FEF3E2;
+  --ds-color-status-warning-fg: #93370D;
+  --ds-color-status-warning-dot: #B54708;
+  --ds-color-status-warning-border: #F8D7A8;
+  --ds-color-status-warning-tint: #FFFBF5; /* Row on leave or on a holiday */
+  --ds-color-status-danger-bg: #FEECEB;
+  --ds-color-status-danger-fg: #912018;
+  --ds-color-status-danger-dot: #D92D20;
+  --ds-color-status-danger-border: #FDA29B;
+  --ds-color-status-danger-tint: #FEF3F2;
+  --ds-color-status-info-bg: #EEF3FD;
+  --ds-color-status-info-fg: #1E4396;
+  --ds-color-status-info-dot: #2E62D9;
+  --ds-color-status-info-border: #B9CDF6;
+  --ds-color-status-neutral-bg: #EEF0F3;
+  --ds-color-status-neutral-fg: #344054;
+  --ds-color-status-neutral-dot: #98A2B3;
+  --ds-color-status-live-dot: #7CE3B8; /* Live dot, on the live card only */
+  --ds-color-accent-purple-bg: #F4EEFB; /* Only for 'Uses the app' tags and female avatars */
+  --ds-color-accent-purple-fg: #6941C6;
+  --ds-color-chart-seen: #2E62D9;
+  --ds-color-chart-no-show: #C2570C;
+  --ds-color-chart-track: #EEF0F3; /* Empty part of a progress bar */
+  --ds-color-chart-near-full: #F79009; /* Progress at 85% or more */
+  --ds-color-chart-full: #D92D20; /* Progress at 100% */
+  --ds-font-family-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ds-font-family-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-text-style-display-font-size: 26px;
+  --ds-text-style-display-font-weight: 600;
+  --ds-text-style-display-line-height: 1.2;
+  --ds-text-style-display-letter-spacing: -0.01em;
+  --ds-text-style-page-title-font-size: 20px;
+  --ds-text-style-page-title-font-weight: 600;
+  --ds-text-style-page-title-line-height: 1.25;
+  --ds-text-style-page-title-letter-spacing: -0.01em;
+  --ds-text-style-card-title-font-size: 15px;
+  --ds-text-style-card-title-font-weight: 600;
+  --ds-text-style-card-title-line-height: 1.3;
+  --ds-text-style-body-font-size: 13px;
+  --ds-text-style-body-font-weight: 400;
+  --ds-text-style-body-line-height: 1.45;
+  --ds-text-style-body-strong-font-size: 13px;
+  --ds-text-style-body-strong-font-weight: 500;
+  --ds-text-style-body-strong-line-height: 1.45;
+  --ds-text-style-caption-font-size: 12px;
+  --ds-text-style-caption-font-weight: 400;
+  --ds-text-style-caption-line-height: 1.4;
+  --ds-text-style-overline-font-size: 12px;
+  --ds-text-style-overline-font-weight: 600;
+  --ds-text-style-overline-line-height: 1.4;
+  --ds-text-style-overline-letter-spacing: 0.04em;
+  --ds-text-style-overline-text-transform: uppercase;
+  --ds-text-style-hint-font-size: 11.5px;
+  --ds-text-style-hint-font-weight: 400;
+  --ds-text-style-hint-line-height: 1.4;
+  --ds-text-style-numeric-font-variant-numeric: tabular-nums;
+  --ds-space-0: 0px;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-0_5: 2px;
+  --ds-space-1_5: 6px;
+  --ds-space-2_5: 10px;
+  --ds-space-3_5: 14px;
+  --ds-radius-xs: 6px; /* Small marks: badge, tag, tooltip, kbd, menu item */
+  --ds-radius-sm: 8px; /* Every control: button, input, select, tab, date cell, slot */
+  --ds-radius-md: 12px; /* Containers: card, popover, menu, alert, toast */
+  --ds-radius-lg: 16px; /* Dialogs */
+  --ds-radius-full: 9999px; /* Only avatars, radios, switches, status dots, progress bars */
+  --ds-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06); /* Outline buttons */
+  --ds-shadow-md: 0 6px 16px rgba(16, 24, 40, 0.10); /* Menus, popovers, toasts */
+  --ds-shadow-lg: 0 20px 40px rgba(16, 24, 40, 0.18); /* Dialogs */
+  --ds-shadow-focus: 0 0 0 3px rgba(46, 98, 217, 0.20); /* Focus ring on fields */
+  --ds-shadow-focus-invalid: 0 0 0 3px rgba(217, 45, 32, 0.16);
+  --ds-size-control-sm: 28px; /* In tables and schedules */
+  --ds-size-control-md: 34px; /* Default: toolbars and forms */
+  --ds-size-control-lg: 40px; /* Dialog footers, primary page actions */
+  --ds-size-control-xl: 46px; /* Sign-in screen */
+  --ds-size-control-app-sm: 36px; /* Mobile app: chips and compact actions inside a card */
+  --ds-size-control-app-md: 44px; /* Mobile app: secondary buttons, icon buttons, segmented options */
+  --ds-size-control-app-lg: 48px; /* Mobile app: primary actions, sticky footers, sheet buttons, text fields */
+  --ds-size-icon-sm: 13px; /* Inside 28px controls */
+  --ds-size-icon-md: 15px; /* In buttons and inputs (board rule) */
+  --ds-size-icon-lg: 17px; /* Sidebar nav */
+  --ds-size-avatar-sm: 24px;
+  --ds-size-avatar-md: 34px;
+  --ds-size-avatar-lg: 44px;
+  --ds-size-topbar: 52px;
+  --ds-size-page-header: 56px; /* Minimum height */
+  --ds-size-sidebar-collapsed: 64px;
+  --ds-size-sidebar-expanded: 192px;
+  --ds-size-detail-panel: 330px;
+  --ds-size-search: 240px; /* A list's search box */
+  --ds-size-modal-confirm: 480px;
+  --ds-size-modal-form: 560px;
+  --ds-size-modal-wide: 720px;
+  --ds-size-modal-wizard: 880px; /* A multi-step dialog (Main: booking) */
+  --ds-size-modal-wizard-height: 680px; /* Fixed, so the dialog doesn't jump between steps */
+  --ds-size-modal-compare: 1280px; /* Two images side by side, each about the viewer's size */
+  --ds-size-table-header: 34px;
+  --ds-size-table-row: 44px; /* Minimum; two-line rows grow */
+  --ds-size-switch-width: 34px;
+  --ds-size-switch-height: 20px;
+  --ds-size-checkbox: 16px;
+  --ds-size-badge: 22px;
+  --ds-motion-duration-fast: 100ms; /* Hover backgrounds */
+  --ds-motion-duration-base: 120ms; /* Field focus, borders */
+  --ds-motion-duration-slow: 350ms; /* TV card turning blue */
+  --ds-motion-duration-toast: 6000ms; /* How long a toast stays */
+  --ds-motion-easing-standard: ease;
+  --ds-z-sticky: 10;
+  --ds-z-menu: 75; /* Dropdowns, popovers, selects, tooltips, workspace switcher. Above modal and confirm (so one opened inside a Modal shows), below toast */
+  --ds-z-modal-backdrop: 60;
+  --ds-z-modal: 61;
+  --ds-z-confirm-backdrop: 70; /* A confirm opened from inside a modal */
+  --ds-z-confirm: 71;
+  --ds-z-toast: 80; /* Always on top so Undo is reachable */
+}
+
+/* Text styles */
+.ds-display {
+  font-size: var(--ds-text-style-display-font-size);
+  font-weight: var(--ds-text-style-display-font-weight);
+  line-height: var(--ds-text-style-display-line-height);
+  letter-spacing: var(--ds-text-style-display-letter-spacing);
+}
+
+.ds-page-title {
+  font-size: var(--ds-text-style-page-title-font-size);
+  font-weight: var(--ds-text-style-page-title-font-weight);
+  line-height: var(--ds-text-style-page-title-line-height);
+  letter-spacing: var(--ds-text-style-page-title-letter-spacing);
+}
+
+.ds-card-title {
+  font-size: var(--ds-text-style-card-title-font-size);
+  font-weight: var(--ds-text-style-card-title-font-weight);
+  line-height: var(--ds-text-style-card-title-line-height);
+}
+
+.ds-body {
+  font-size: var(--ds-text-style-body-font-size);
+  font-weight: var(--ds-text-style-body-font-weight);
+  line-height: var(--ds-text-style-body-line-height);
+}
+
+.ds-body-strong {
+  font-size: var(--ds-text-style-body-strong-font-size);
+  font-weight: var(--ds-text-style-body-strong-font-weight);
+  line-height: var(--ds-text-style-body-strong-line-height);
+}
+
+.ds-caption {
+  font-size: var(--ds-text-style-caption-font-size);
+  font-weight: var(--ds-text-style-caption-font-weight);
+  line-height: var(--ds-text-style-caption-line-height);
+}
+
+.ds-overline {
+  font-size: var(--ds-text-style-overline-font-size);
+  font-weight: var(--ds-text-style-overline-font-weight);
+  line-height: var(--ds-text-style-overline-line-height);
+  letter-spacing: var(--ds-text-style-overline-letter-spacing);
+  text-transform: var(--ds-text-style-overline-text-transform);
+}
+
+.ds-hint {
+  font-size: var(--ds-text-style-hint-font-size);
+  font-weight: var(--ds-text-style-hint-font-weight);
+  line-height: var(--ds-text-style-hint-line-height);
+}
+
+.ds-numeric {
+  font-variant-numeric: var(--ds-text-style-numeric-font-variant-numeric);
+}

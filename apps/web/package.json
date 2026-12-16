@@ -1,0 +1,49 @@
+{
+    "name": "@app/web",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "preview": "vite preview",
+        "test": "vitest run",
+        "typecheck": "tsc -b"
+    },
+    "dependencies": {
+        "@hookform/resolvers": "^5.9.1",
+        "@repo/api-client": "workspace:*",
+        "@repo/ui": "workspace:*",
+        "@repo/utils": "workspace:*",
+        "@repo/web-schemas": "workspace:*",
+        "@tanstack/react-router": "^1.170.32",
+        "lucide-react": "^1.70.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-hook-form": "^7.89.0",
+        "zod": "4.6.6",
+        "zustand": "^5.1.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "4.3.3",
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/jest-dom": "^7.0.1",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.9",
+        "@types/node": "26.6.2",
+        "@types/react": "19.3.0",
+        "@types/react-dom": "19.3.0",
+        "@vitejs/plugin-react": "^6.1.0",
+        "jsdom": "^31.0.0",
+        "msw": "^2.15.0",
+        "tailwindcss": "4.3.3",
+        "typescript": "7.0.2",
+        "vite": "^8.2.2",
+        "vitest": "^5.1.0"
+    },
+    "msw": {
+        "workerDirectory": [
+            "public"
+        ]
+    }
+}

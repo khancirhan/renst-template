@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../../../design/tokens/tokens.css";
+@import "../../../../design/tokens/tokens.tailwind.css";
+
+/* Tailwind only scans the app that imports this file; this adds the components in packages/ui. */
+@source "../";
+
+/* Printouts are A4 and carry their own margins as padding, so the print dialog's margin
+   setting can't move it; the page's grey never prints. */
+@page {
+    size: A4;
+    margin: 0;
+}
+@media print {
+    body {
+        background: var(--ds-color-bg-surface);
+    }
+}
+
+@layer base {
+    html,
+    body,
+    #root {
+        height: 100%;
+    }
+    body {
+        margin: 0;
+        background: var(--ds-color-bg-page);
+        color: var(--ds-color-text-primary);
+        font-family: var(--ds-font-family-sans);
+        font-size: var(--ds-text-style-body-font-size);
+        line-height: var(--ds-text-style-body-line-height);
+        -webkit-font-smoothing: antialiased;
+    }
+    button {
+        cursor: pointer;
+    }
+    button:disabled {
+        cursor: not-allowed;
+    }
+    /* Browser autofill paints inputs blue; inputs sit transparent in a field box, so delay that paint forever and keep our text colour. */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+        -webkit-text-fill-color: var(--ds-color-text-primary);
+        caret-color: var(--ds-color-text-primary);
+        transition: background-color 9999999s ease-out 0s;
+    }
+    :focus-visible {
+        outline: 2px solid var(--ds-color-border-focus);
+        outline-offset: 2px;
+    }
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}

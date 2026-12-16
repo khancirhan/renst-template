@@ -1,0 +1,115 @@
+name: deploy-dev
+
+# On a push to `dev`: build every app image, push it to GitHub's registry
+#   ghcr.io/<owner>/<repo>/<app>:dev  (and :<commit sha>)
+# then migrate the dev database and, only if that worked, SSH into the server and run deploy/dev/compose.yaml
+# pinned to that commit (IMAGE_TAG in ~/dev-app/.env).
+#
+# Repo secrets: SSH_HOST, SSH_USER, SSH_KEY (private key), SSH_KNOWN_HOSTS (`ssh-keyscan <host>`),
+# DEV_MIGRATION_DATABASE_URL once a database is chosen. The server needs Docker with the compose plugin and
+# ~/dev-app/secrets.env (see the compose file). A new app: add it to `matrix.app` and to the compose file.
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false # never kill a deploy or a migration halfway
+
+jobs:
+  check:
+    # The same checks as ci.yml: nothing reaches the server unless they pass on this exact commit.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  push:
+    needs: check
+    # Images build for the runner's own platform: match the server (ubuntu-24.04-arm for an arm64 server).
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        app: [web, web-api]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: name
+        # Registry names must be lowercase.
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/${{ matrix.app }}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/${{ matrix.app }}/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.name.outputs.image }}:dev
+            ${{ steps.name.outputs.image }}:${{ github.sha }}
+
+  migrate:
+    # After the images build, so a broken build never leaves the schema ahead of what's running.
+    needs: push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      # No database yet (docs/database.md). Once there is one, run its migrations here, e.g.:
+      #   env: MIGRATION_DATABASE_URL: ${{ secrets.DEV_MIGRATION_DATABASE_URL }}
+      #   - uses: pnpm/action-setup@v4
+      #   - uses: actions/setup-node@v4  (node-version-file: .nvmrc, cache: pnpm)
+      #   - run: pnpm install --frozen-lockfile --filter "@repo/db..."
+      #   - run: pnpm --filter @repo/db db:migrate
+      - run: echo "No migrations yet"
+
+  deploy:
+    needs: migrate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    env:
+      TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_deploy
+      - name: Copy the compose file
+        run: |
+          ssh -i ~/.ssh/id_deploy "$TARGET" 'mkdir -p ~/dev-app'
+          scp -i ~/.ssh/id_deploy deploy/dev/compose.yaml "$TARGET:dev-app/compose.yaml"
+      - name: Pull and restart
+        # The token goes over stdin, so it never shows in the server's process list or shell history.
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | ssh -i ~/.ssh/id_deploy "$TARGET" "
+            set -e
+            docker login ghcr.io -u '${{ github.actor }}' --password-stdin
+            cd ~/dev-app
+            echo 'IMAGE_TAG=${{ github.sha }}' > .env
+            # The compose file names images ghcr.io/<owner>/<repo>/…; fill in this repo's.
+            sed -i \"s#ghcr.io/<owner>/<repo>#ghcr.io/${GITHUB_REPOSITORY,,}#\" compose.yaml
+            docker compose pull
+            docker compose up -d --remove-orphans
+            # Removes unused images older than a week; newer ones stay for a rollback without a registry login.
+            docker image prune -af --filter until=168h
+          "

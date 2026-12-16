@@ -1,0 +1,6 @@
+{
+    // Without this extension the settings in settings.json do nothing.
+    "recommendations": ["biomejs.biome"],
+    // Prettier would fight Biome for the same files.
+    "unwantedRecommendations": ["esbenp.prettier-vscode"]
+}

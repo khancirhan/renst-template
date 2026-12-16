@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 10 blocks postinstall scripts unless a package is listed here.
+onlyBuiltDependencies:
+  - "@biomejs/biome"
+  - "@swc/core"
+  - "@tailwindcss/oxide"
+  - argon2
+  - "esbuild"
+  - "msw"
+  - "unrs-resolver"

@@ -1,0 +1,35 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        /*
+         * Nest compiles to a real commonjs `dist/` run by `node`, unlike the rest
+         * of the monorepo (bundler-resolved ESM, never emitted) — so this overrides
+         * `module`/`noEmit` from the base config rather than just adding to it.
+         * `moduleResolution` stays `bundler` (inherited): with `module: commonjs`
+         * TS still resolves workspace packages by their `exports` field, and no
+         * relative import needs an explicit `.js` extension.
+         */
+        "module": "commonjs",
+        "target": "ES2023",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "allowSyntheticDefaultImports": true,
+        // Off: with this on, a type-only import of a class used in a decorator
+        // signature (Nest's constructor-injection types) gets elided at compile
+        // time, and `emitDecoratorMetadata`'s `design:paramtypes` then references
+        // a value that was never imported — a ReferenceError at runtime.
+        "verbatimModuleSyntax": false,
+        "noEmit": false,
+        "rootDir": "./src",
+        "outDir": "./dist",
+        "sourceMap": true,
+        "incremental": true,
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+        "types": ["node"],
+        // Mirrors apps/web (tsconfig.app.json + its Vite alias). The
+        // matching runtime half is `resolve.alias` in webpack.config.js — both
+        // halves are required, since TS only type-checks the mapping.
+        "paths": { "@/*": ["./src/*"] }
+    },
+    "include": ["src"]
+}

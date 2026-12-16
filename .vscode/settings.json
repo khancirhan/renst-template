@@ -1,0 +1,22 @@
+{
+    // Biome owns formatting, linting and import sorting in this repo (docs/ARCHITECTURE.md › Tooling).
+    // Without these an editor falls back to its own global formatter and quietly reformats files against
+    // biome.json on every save.
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "biomejs.biome",
+
+    // Matches biome.json's `organizeImports: "on"`, so a save and `pnpm format` produce the same file.
+    // Lint fixes are NOT applied on save: changing code beyond formatting should be a deliberate `pnpm format`.
+    "editor.codeActionsOnSave": {
+        "source.organizeImports.biome": "explicit"
+    },
+
+    // Per-language overrides beat a global `"[typescript]": { "editor.defaultFormatter": … }` in user settings.
+    "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+    "[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+    "[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
+    "[javascriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+    "[json]": { "editor.defaultFormatter": "biomejs.biome" },
+    "[jsonc]": { "editor.defaultFormatter": "biomejs.biome" },
+    "[css]": { "editor.defaultFormatter": "biomejs.biome" }
+}

@@ -1,0 +1,10 @@
+{
+    "extends": "./tsconfig.base.json",
+    /*
+     * The shared packages. Each app is its own composite project — see
+     * `apps/web/tsconfig.app.json` — because an app owns its own `@/*`
+     * mapping and its own `lib`/`jsx` settings. Root `pnpm typecheck` runs both.
+     */
+    "include": ["packages/**/*.ts", "packages/**/*.tsx"],
+    "exclude": ["**/node_modules", "**/dist"]
+}

@@ -1,0 +1,29 @@
+# The prod stack. .github/workflows/deploy-prod.yml copies this to ~/prod-app/compose.yaml and writes
+# ~/prod-app/.env with IMAGE_TAG=<commit sha>: Compose reads that file itself, so `cat .env` shows what's running
+# and a manual `docker compose up -d` stays on it. Roll back: put an older sha there, `docker compose up -d`.
+# Secrets live in ~/prod-app/secrets.env (by hand, never in git; deploy/README.md):
+#   WEB_API_JWT_ACCESS_SECRET, WEB_API_JWT_REFRESH_SECRET, the database URL…  (see apps/*-api/src/common/env.ts;
+#   secrets: openssl rand -hex 32). New secrets, never dev's.
+# Ports bind to 127.0.0.1: a reverse proxy on the host (TLS, domains) sits in front of them.
+name: prod-app
+
+services:
+    web-api:
+        container_name: prod-web-api
+        image: ghcr.io/<owner>/<repo>/web-api:${IMAGE_TAG:?set in .env}
+        restart: unless-stopped
+        env_file: secrets.env
+        environment:
+            WEB_API_PORT: 8000 # the image's default; pinned so secrets.env can't move it
+        ports:
+            - "127.0.0.1:5001:8000" # api domain
+
+    web:
+        container_name: prod-web
+        image: ghcr.io/<owner>/<repo>/web:${IMAGE_TAG:?set in .env}
+        restart: unless-stopped
+        depends_on: [web-api]
+        environment:
+            API_UPSTREAM: http://web-api:8000
+        ports:
+            - "127.0.0.1:5002:8080" # app domain

@@ -1,0 +1,29 @@
+# Every app as a container, built locally: `docker compose up -d --build`.
+# The APIs read the root .env. A database URL there must be reachable from a container: a hosted database works
+# as is; for one on this machine use host.docker.internal instead of localhost.
+name: app
+
+x-api: &api
+    restart: unless-stopped
+    env_file: .env
+    extra_hosts:
+        # host.docker.internal works on Mac out of the box; this makes it work on Linux too.
+        - "host.docker.internal:host-gateway"
+
+services:
+    web-api:
+        <<: *api
+        build: { context: ., dockerfile: apps/web-api/Dockerfile }
+        environment:
+            WEB_API_PORT: 8000 # the image's default; pinned so .env's `pnpm dev` port can't move it
+        ports:
+            - "${WEB_API_HOST_PORT:-3333}:8000"
+
+    web:
+        build: { context: ., dockerfile: apps/web/Dockerfile }
+        restart: unless-stopped
+        depends_on: [web-api]
+        environment:
+            API_UPSTREAM: http://web-api:8000
+        ports:
+            - "${WEB_HOST_PORT:-3001}:8080"
