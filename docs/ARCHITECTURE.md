@@ -73,6 +73,10 @@ independently, so copy a shape rather than share it.
 - **Node 24** (`.nvmrc`), **pnpm 10** (`packageManager`). pnpm blocks install scripts except those listed in
   `pnpm-workspace.yaml`.
 - **CI** (`.github/workflows/ci.yml`): test check, client-version warning, lint, typecheck, build, tests.
+  On a PR, typecheck, build and tests run only for the apps the change reaches, directly or through a package
+  (`CI_FILTER=...[<base>]`, which the root scripts pass to `pnpm --filter`). A change outside `apps/`, `packages/`
+  and `docs/`, a push, and both deploy workflows check every app. Deploy image builds use a per-app layer cache;
+  Dockerfiles run `pnpm fetch` on the lockfile before copying the source, so that layer stays cached.
 - **Deploy**: `deploy/README.md`.
 
 ## Naming

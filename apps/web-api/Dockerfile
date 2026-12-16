@@ -7,8 +7,11 @@
 FROM node:24-trixie-slim AS build
 WORKDIR /repo
 RUN corepack enable
+# Download dependencies from the lockfile alone, so this layer stays cached until the lockfile changes.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm fetch
 COPY . .
-RUN pnpm install --frozen-lockfile --filter "@app/web-api..."
+RUN pnpm install --offline --frozen-lockfile --filter "@app/web-api..."
 RUN pnpm --filter @app/web-api build
 # Only the packages the bundle leaves as require() (this app's own dependencies), without dev deps.
 RUN pnpm --filter @app/web-api deploy --prod --legacy /out

@@ -23,6 +23,13 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # A PR checks only the apps its changes reach (directly or through a package). Anything outside apps/,
+      # packages/ and docs/ (lockfile, tokens, root config) or a push checks everything. HEAD^1 is the PR's base.
+      - name: Pick affected apps
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ] && ! git diff --name-only HEAD^1 HEAD | grep -qvE '^(apps|packages|docs)/'; then
+            echo 'CI_FILTER=...[HEAD^1]' >> "$GITHUB_ENV"
+          fi
       - run: pnpm test:check
       - run: node scripts/check-client-version.mjs
         if: github.event_name == 'pull_request'

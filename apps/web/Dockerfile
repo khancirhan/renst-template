@@ -5,8 +5,11 @@
 FROM node:24-alpine AS build
 WORKDIR /repo
 RUN corepack enable
+# Download dependencies from the lockfile alone, so this layer stays cached until the lockfile changes.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm fetch
 COPY . .
-RUN pnpm install --frozen-lockfile --filter "@app/web..."
+RUN pnpm install --offline --frozen-lockfile --filter "@app/web..."
 # Vite bakes VITE_* in at build time: "true" makes an image that answers /api from mocks/ (no API needed).
 ARG VITE_ENABLE_MOCKS=false
 ENV VITE_ENABLE_MOCKS=$VITE_ENABLE_MOCKS

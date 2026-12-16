@@ -48,3 +48,4 @@ decisions continue the numbering after 42.
 | 40 | **Customer sign-in counts failures per email + IP, not per account** | An account lock lets anyone lock a stranger out; staff apps keep it. |
 | 41 | **Erasure requests anonymise rows instead of deleting them** (refines 10) | Meets privacy law while keeping orders and records consistent. |
 | 42 | **The in-memory store refuses to start in production** | It seeds demo accounts with a published password and forgets everything on restart. |
+| 43 | **PR CI checks only affected apps; deploys build every image with a layer cache** | Faster PRs without per-app workflows, whose path lists go stale and whose skipped required checks block merges; one image tag per commit keeps deploy and rollback simple. |
