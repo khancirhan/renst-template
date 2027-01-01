@@ -2,7 +2,7 @@
 
 Numbered, with the reason. When another doc and this one disagree, this one wins. Add a decision with every new
 convention; reverse one by striking it through and adding a new number that says what superseded it. Project
-decisions continue the numbering after 42.
+decisions continue the numbering after 44.
 
 | # | Decision | Why |
 |---|---|---|
@@ -49,3 +49,4 @@ decisions continue the numbering after 42.
 | 41 | **Erasure requests anonymise rows instead of deleting them** (refines 10) | Meets privacy law while keeping orders and records consistent. |
 | 42 | **The in-memory store refuses to start in production** | It seeds demo accounts with a published password and forgets everything on restart. |
 | 43 | **PR CI checks only affected apps; deploys build every image with a layer cache** | Faster PRs without per-app workflows, whose path lists go stale and whose skipped required checks block merges; one image tag per commit keeps deploy and rollback simple. |
+| 44 | **Turborepo caches `build`, `typecheck` and `test`; `turbo` is installed at the root** (refines 32) | pnpm filters and orders tasks but reruns them all; caching keeps checks fast as app pairs are added. The root scripts run it, like Biome and TypeScript. No remote cache: CI keeps its own. |

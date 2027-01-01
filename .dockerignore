@@ -1,6 +1,7 @@
 # Kept out of every image build: host-built packages, old builds, secrets and history.
 **/node_modules
 **/dist
+**/.turbo
 .env
 .git
 .claude

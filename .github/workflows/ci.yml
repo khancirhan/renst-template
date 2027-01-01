@@ -23,6 +23,12 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Turborepo's cache: a task whose inputs didn't change since an earlier run is replayed, not rerun.
+      - uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
       # A PR checks only the apps its changes reach (directly or through a package). Anything outside apps/,
       # packages/ and docs/ (lockfile, tokens, root config) or a push checks everything. HEAD^1 is the PR's base.
       - name: Pick affected apps

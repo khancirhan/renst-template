@@ -10,11 +10,11 @@
         "dev:web": "pnpm --filter @app/web dev",
         "dev:web-api": "pnpm --filter @app/web-api dev",
         "tokens": "node design/tokens/build.mjs",
-        "build": "pnpm tokens && pnpm -r --if-present --filter \"${CI_FILTER:-./apps/*}\" build",
-        "typecheck": "tsc --noEmit && pnpm -r --if-present --filter \"${CI_FILTER:-./apps/*}\" typecheck",
+        "build": "pnpm tokens && turbo run build --filter=\"${CI_FILTER:-./apps/*}\"",
+        "typecheck": "tsc --noEmit && turbo run typecheck --filter=\"${CI_FILTER:-./apps/*}\"",
         "lint": "biome check",
         "format": "biome check --write",
-        "test": "pnpm -r --if-present --filter \"${CI_FILTER:-./apps/*}\" test",
+        "test": "turbo run test --filter=\"${CI_FILTER:-./apps/*}\"",
         "test:check": "node scripts/check-tests.mjs",
         "test:web": "pnpm --filter @app/web test",
         "test:web-api": "pnpm --filter @app/web-api test",
@@ -25,6 +25,7 @@
     "devDependencies": {
         "@biomejs/biome": "2.5.14",
         "@types/node": "26.6.2",
+        "turbo": "2.11.19",
         "typescript": "7.0.2"
     }
 }

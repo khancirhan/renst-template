@@ -1,0 +1,23 @@
+{
+    "$schema": "./node_modules/turbo/schema.json",
+    // Files outside the apps and packages that change what they build. An app that reads another one adds it here.
+    "globalDependencies": ["tsconfig.base.json", ".nvmrc", "design/tokens/**"],
+    "cacheMaxAge": "7d",
+    "tasks": {
+        // `^<task>` looks redundant because packages have no scripts, but it is what puts a package's source in the
+        // app's cache key: without it, a broken package replays the app's old passing result.
+        // `.env*`: git-ignored env files aren't inputs by default, and Vite bakes VITE_* into the build.
+        "build": {
+            "dependsOn": ["^build"],
+            "inputs": ["$TURBO_DEFAULT$", ".env*"],
+            "outputs": ["dist/**"]
+        },
+        "typecheck": {
+            "dependsOn": ["^typecheck"]
+        },
+        "test": {
+            "dependsOn": ["^test"],
+            "inputs": ["$TURBO_DEFAULT$", ".env*"]
+        }
+    }
+}

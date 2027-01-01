@@ -72,11 +72,16 @@ independently, so copy a shape rather than share it.
 - **Vitest** for both apps; MSW for the web; supertest against the real Nest app for the API.
 - **Node 24** (`.nvmrc`), **pnpm 10** (`packageManager`). pnpm blocks install scripts except those listed in
   `pnpm-workspace.yaml`.
+- **Turborepo** (`turbo.json`) runs and caches `build`, `typecheck` and `test`; an unchanged task is replayed from
+  `.turbo/`. A file outside an app and its packages that affects them goes in `globalDependencies`; an env variable
+  a task reads (other than `VITE_*`) goes in its `env`. Otherwise a stale pass is replayed. To rerun everything:
+  `pnpm exec turbo run build typecheck test --force`.
 - **CI** (`.github/workflows/ci.yml`): test check, client-version warning, lint, typecheck, build, tests.
   On a PR, typecheck, build and tests run only for the apps the change reaches, directly or through a package
-  (`CI_FILTER=...[<base>]`, which the root scripts pass to `pnpm --filter`). A change outside `apps/`, `packages/`
-  and `docs/`, a push, and both deploy workflows check every app. Deploy image builds use a per-app layer cache;
-  Dockerfiles run `pnpm fetch` on the lockfile before copying the source, so that layer stays cached.
+  (`CI_FILTER=...[<base>]`, which the root scripts pass to `turbo --filter`). A change outside `apps/`, `packages/`
+  and `docs/`, a push, and both deploy workflows check every app. All three
+  keep the Turborepo cache between runs. Deploy image builds use a per-app layer cache; Dockerfiles run
+  `pnpm fetch` on the lockfile before copying the source, so that layer stays cached.
 - **Deploy**: `deploy/README.md`.
 
 ## Naming
